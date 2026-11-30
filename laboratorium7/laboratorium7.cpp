@@ -2,10 +2,19 @@
 //
 
 #include <iostream>
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 int x = 10;
 int y = 20;
-int main(){
+float srednia(float* tab, int n) {
+	float suma = 0;
+	for (int i = 0; i < n; i++) {
+		suma += tab[i];
+	}
+	return suma / n;
+}
+int main() {
 	//zad.2.1
 	/*const int size = 3;
 	int tab[3] = { 1,2,3 };
@@ -16,66 +25,104 @@ int main(){
 		ptr++;
 		cout << "Wartosc " << *ptr << " znajduje sie pod adresem " << &tab[2] << endl;
 		*/
-	
-	//zad.2.2
-	/*const int size = 3;
-	int tab[3] = { 1,2,3 };
-	int* p = &tab[0];
-	for (int i = 0; i < 3; i++) {
-		cout << " Wartosc " << *p << " znajduje sie pod adresem " << &tab[i] << endl;
-		p++;
-	}*/
 
-	//zad.2.3 - zmienne globalne
-	/*cout << "Watosc x przed zmiana to " << x << " a wartosc y przed zmiana to " << y << endl;
-	swap(x, y);
-	cout << "Wartosc x po zmianie to " << x << " a wartosc y po zmianie to " << y << endl;
-	*/
+		//zad.2.2
+		/*const int size = 3;
+		int tab[3] = { 1,2,3 };
+		int* p = &tab[0];
+		for (int i = 0; i < 3; i++) {
+			cout << " Wartosc " << *p << " znajduje sie pod adresem " << &tab[i] << endl;
+			p++;
+		}*/
 
-	//zad.2.3 - wskaŸniki
-	/*int* ptrx = &x;
-	int *ptry = &y;
-	int zmiana = *ptrx;
-	*ptrx = *ptry;
-	*ptry = zmiana;
-	cout << "wartosc x po zmianie to " << *ptrx << " a wartosc y po zmianie to " << *ptry << endl;
-	*/
+		//zad.2.3 - zmienne globalne
+		/*cout << "Watosc x przed zmiana to " << x << " a wartosc y przed zmiana to " << y << endl;
+		swap(x, y);
+		cout << "Wartosc x po zmianie to " << x << " a wartosc y po zmianie to " << y << endl;
+		*/
 
-//zad.1
-	/*int a;
-	int *wsk = &a;
-	cout << "Podaj liczbe calkowita:" << endl;
-	cin >> a;
-	cout << "Liczba a to: " << *wsk << endl;
-	cout << "Adres liczby a to: " << &a << endl;
-	*/
+		//zad.2.3 - wskaŸniki
+		/*int* ptrx = &x;
+		int *ptry = &y;
+		int zmiana = *ptrx;
+		*ptrx = *ptry;
+		*ptry = zmiana;
+		cout << "wartosc x po zmianie to " << *ptrx << " a wartosc y po zmianie to " << *ptry << endl;
+		*/
 
-	//zad.2
-	/*int jakas_tablica[10];
-	cout << "Tablica: ";
-	for (int i = 0; i < 10; i++) {
-		jakas_tablica[i] = i * 2;
-		 cout<< jakas_tablica[i] << "  ";
-	}
-	cout << endl;
-	int* wsk = &jakas_tablica[7];
-	*wsk = 77;
-	cout << "Tablica po zmianie: ";
-	for (int i = 0; i < 10; i++) {
-		cout << jakas_tablica[i] << "  ";
-	}*/
+		//zad.1
+			/*int a;
+			int *wsk = &a;
+			cout << "Podaj liczbe calkowita:" << endl;
+			cin >> a;
+			cout << "Liczba a to: " << *wsk << endl;
+			cout << "Adres liczby a to: " << &a << endl;
+			*/
 
-	//zad.2.1
-	int tab[10] = {};
-	int* wsk = &tab[0];
-	for (int i = 0; i < 10; i++) {
+			//zad.2
+			/*int jakas_tablica[10];
+			cout << "Tablica: ";
+			for (int i = 0; i < 10; i++) {
+				jakas_tablica[i] = i * 2;
+				 cout<< jakas_tablica[i] << "  ";
+			}
+			cout << endl;
+			int* wsk = &jakas_tablica[7];
+			*wsk = 77;
+			cout << "Tablica po zmianie: ";
+			for (int i = 0; i < 10; i++) {
+				cout << jakas_tablica[i] << "  ";
+			}*/
 
-	}
+			//zad.2.1
+			/*int tab[10] = {};
+			int* wsk = &tab[0];
+			for (int i = 0; i < 10; i++) {
+				*wsk = 9;
+				*wsk++;
+			} cout << "Elementy tablicy: ";
+			for (int i = 0; i < 10; i++) {
+				cout << tab[i] << "  ";
+			}*/
 
-	
+			//zad.3
+			/*int n;
+			cout << "Podaj rozmiar tablicy:" << endl;
+			cin >> n;
+			float* tab = new float[n];
+			for (int i = 0; i < n; i++) {
+				tab[i] = i;
+			} cout << "Elementy tablicy: ";
+			float *wsk = &tab[n-1];
+			while (1) {
+					cout << *wsk << "  ";
+					if (*wsk == 0) {
+						break;
+					}
+					wsk--;
+				}
+				delete[] tab; */
 
- 
+	//zad.4
+	/*int n;
+	cout << "Podaj rozmiar tablicy:" << endl;
+	cin >> n;
+	if (n == 0){
+		cout << "Nieprawidlowy rozmiar tablicy" << endl;
 }
+	float* tab = new float[n];
+	srand(time(0));
+	for (int i = 0; i < n; i++) {
+		tab[i] = rand() % 100;
+	}
+	float wynik = srednia(tab, n);
+	cout << "Srednia wynosi: " << wynik << endl;
+
+	delete[] tab;
+}*/
+
+//zad.5
+
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
 // Debug program: F5 or Debug > Start Debugging menu
