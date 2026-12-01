@@ -103,18 +103,23 @@ int main() {
 				}
 				delete[] tab; */
 
-	//zad.4
+				//zad.4
 	/*int n;
 	cout << "Podaj rozmiar tablicy:" << endl;
 	cin >> n;
-	if (n == 0){
+	if (n <= 0) {
 		cout << "Nieprawidlowy rozmiar tablicy" << endl;
-}
+	}
 	float* tab = new float[n];
 	srand(time(0));
 	for (int i = 0; i < n; i++) {
 		tab[i] = rand() % 100;
 	}
+	cout << "Elementy tablicy: ";
+	for (int i = 0; i < n; i++)
+	{
+		cout << tab[i] << "  ";
+	} cout << endl;
 	float wynik = srednia(tab, n);
 	cout << "Srednia wynosi: " << wynik << endl;
 
@@ -122,6 +127,85 @@ int main() {
 }*/
 
 //zad.5
+	int a;
+	int b;
+	cout << "Podaj rozmiary dwoch tablic:" << endl;
+	cin >> a >> b;
+	if (a <= 0 || b <= 0) {
+		cout << "Nieprawidlowy rozmiar tablicy" << endl;
+		return 0;
+	}
+	int* tab1 = new int[a];
+	int* tab2 = new int[b];
+	if (a != b) {
+		cout << "Tablice musza miec taki sam rozmiar" << endl;
+		delete[] tab1;
+		delete[] tab2;
+		return 0;
+	}
+	cout << "Podaj elementy pierwszej tablicy: " << endl;
+	for (int i = 0; i < a; i++) {
+		cin >> tab1[i];
+	} cout << "Podaj elementy drugiej tablicy: " << endl;
+	for (int i = 0; i < b; i++) {
+		cin >> tab2[i];
+	}
+	cout << "Elementy pierwszej tablicy: ";
+	for (int i = 0; i < a; i++) {
+		cout << tab1[i] << "  ";
+	} cout << endl;
+	cout << "Elementy drugiej tablicy: ";
+	for (int i = 0; i < b; i++) {
+		cout << tab2[i] << "  ";
+	} cout << endl;
+	cout << "Suma elementow o tych samych indeksach: ";
+	for (int i = 0; i < a; i++) {
+			if (a == b) {
+				cout << tab1[i] + tab2[i] << "  ";
+			}
+			
+		} cout << endl;
+	cout << "Wynik mnozenia elementow o tych samych indeksach: ";
+	for (int i = 0; i < a; i++) {
+		if (a == b) {
+			cout << tab1[i] * tab2[i] << "  ";
+		}
+	} cout << endl;
+	int min = tab1[0];
+	int max = tab1[0];
+	int min2 = tab2[0];
+	int max2 = tab2[0];
+	cout << "Roznica miedzy najwiekszym a najmniejszym elementem pierwszej tablicy: ";
+	for (int i = 0; i < a; i++) {
+		if (tab1[i] < min) {
+			min = tab1[i];
+		}
+		if (tab1[i] > max) {
+			max = tab1[i];
+		}
+		
+	} cout << max - min << endl;
+	cout << "Roznica miedzy najwiekszym a najmniejszym elementem drugiej tablicy to: ";
+	for (int i = 0; i < b; i++) {
+		if (tab2[i] < min2) {
+			min2 = tab2[i];
+		}
+		if (tab2[i] > max2) {
+			max2 = tab2[i];
+		}
+		
+	}
+	cout << max2 - min2 << endl; 
+	delete[] tab1;
+	delete[] tab2;
+
+}
+
+
+
+
+
+
 
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
